@@ -278,12 +278,12 @@ CONTINENTS = [
 PINS = [
     ("01", 4.35, 50.85, 18.0, 60.0),    # Brussels — fanned up, leader down
     ("02", 174.8, -41.3, None, None),  # Wellington
-    ("03", 34.5, 31.5, 25.0, 34.0),    # Gaza — fanned W into the open eastern Med (point-in-polygon: open water), leader back
+    ("03", 34.5, 31.5, None, None),    # Gaza — back on its true point, no fan, no leader (fanning + leader is what VLM readers kept missing; the disc stays enlarged)
     ("04", 73.0, 33.7, None, None),    # Islamabad
     ("05", 30.5, 50.4, 44.0, 60.0),     # Kyiv — fanned up
     ("06", 56.5, 26.6, None, None),    # Hormuz
     ("07", -74.0, 40.7, None, None),   # New York
-    ("08", 24.1, 56.9, 31.0, 60.0),     # Riga — fanned up
+    ("08", 24.1, 56.9, 29.0, 60.0),     # Riga — fanned up, nudged W so its white ring clears pin 03's enlarged disc at Gaza
     ("09", 4.3, 52.1, 5.0, 60.0),       # The Hague — fanned up, east of London
     ("10", 106.8, -6.2, None, None),   # West Java — nudged N onto the island (was -6.6, just offshore in the sea)
     ("11", 127.0, 37.5, 134.6, 20.2),  # Seoul — pin nudged east, leader back
@@ -341,9 +341,11 @@ def build_map_svg():
                          'stroke-width="2.5"/>' % (px, py, dx, dy, RED))
             parts.append('<circle cx="%s" cy="%s" r="4" fill="%s"/>'
                          % (dx, dy, RED))
-        # Pin 03 is the one VLM readers kept missing: it sat on navy land
-        # under the fan row, red-on-navy with no separation. Give it alone
-        # a bigger disc, a thicker white ring and bigger digits so it
+        # Pin 03 is the one VLM readers kept missing: fanning it into the
+        # open Med plus a leader line did not help — it sat on navy land
+        # under the fan row, then straddled the African coast. It now sits
+        # on its true point at Gaza, no fan, no leader, and keeps alone a
+        # bigger disc, a thicker white ring and bigger digits so it
         # resolves at 1024; the other twelve pins stay at the standard size.
         pr, pfs, psw, pdy = (26, 31, 5, 10) if num == "03" else (21, 27, 3, 9)
         parts.append('<circle class="pin-num" cx="%s" cy="%s" r="%d" fill="%s" '
