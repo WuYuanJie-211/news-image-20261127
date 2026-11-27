@@ -60,7 +60,7 @@ HEROES = [
          dek="Leaders broke off late Thursday with no deal, cutting the "
              "summit to one evening. Next try: 17\u201318 Dec.",
          field=RED, art="summit"),
-    dict(num="02", region="ASIA", badge="CNF", banner="65 OF 130",
+    dict(num="02", region="OCEANIA", badge="CNF", banner="65 OF 130",
          headline="NEW ZEALAND: HUNG PARLIAMENT",
          dek="Final count strips the coalition of its majority: 65 of 130, "
              "one short \u2014 484,865 special votes.",
@@ -79,7 +79,7 @@ CARDS = [
          source="REUTERS", art="dome"),
     dict(num="05", region="EUROPE", badge="CNF", label="7 WOUNDED",
          headline="KYIV HIT OVERNIGHT",
-         dek="Missiles wound seven, hit a shopping centre; mass-strike warning.",
+         dek="Missiles wound seven, hit a shopping centre; mass-strike warning issued.",
          source="REUTERS", art="missile"),
     dict(num="06", region="GLOBAL", badge="CNF", label="$96.61",
          headline="BRENT NEAR MONTH HIGH",
@@ -97,9 +97,9 @@ CARDS = [
          headline="DUTERTE TRIAL OPENS MONDAY",
          dek="Duterte, 81, on trial at the ICC on Monday over 85 murders.",
          source="REUTERS", art="gavel"),
-    dict(num="10", region="ASIA", badge="CNF", label="13 DEAD \u00b7 13 TRAPPED",
+    dict(num="10", region="ASIA", badge="CNF", label="13 DEAD, 13 TRAPPED",
          headline="MINE: 13 DEAD IDENTIFIED",
-         dek="All 13 miners found dead are identified; 13 still trapped.",
+         dek="13 dead identified; 13 more still trapped.",
          source="REUTERS", art="mine"),
     dict(num="11", region="ASIA", badge="CNF", label="6 SENT HOME",
          headline="KOREA SENDS 6 HOME",
@@ -111,7 +111,7 @@ CARDS = [
          source="BBC", art="flu"),
     dict(num="13", region="ASIA", badge="REP", label="$300BN GOLD",
          headline="CHINA GOLD WORTH $300BN",
-         dek="2,000+ tons near $300bn at late-November prices. From Nov 2025.",
+         dek="2,000+ tons near $300bn in Friday's update (announced 2025).",
          source="SCIENCEALERT", art="gold"),
 ]
 
@@ -121,14 +121,14 @@ ALSO = [
     ("15", "REP", "Celtic\u2019s Duran: 15 goals, \u2018priceless\u2019."),
     ("16", "REP", "UNIFIL holds positions to 31 Dec."),
     ("17", "REP", "Israel demolishes ~50 structures in Samra."),
-    ("18", "CNF", "Cricket Australia clears sandpapergate."),
+    ("18", "CNF", "Cricket Australia clears Sandpapergate."),
     ("19", "OFF", "President Murmu begins six-day visit."),
     ("20", "OFF", "PM Modi chairs Union Cabinet at 1 pm."),
-    ("21", "OFF", "Alok Singh to head UP Public Service Commission."),
+    ("21", "OFF", "Alok Singh to head UP PSC."),
     ("22", "REP", "El Ni\u00f1o deepens Telangana farm distress."),
     ("23", "REP", "Thackeray flags 935 Pagdi buildings."),
     ("24", "REP", "Why the shortage of \u2018wizard\u2019 lift engineers?"),
-    ("25", "REP", "Poland to sign Palantir deal on Friday."),
+    ("25", "REP", "Poland to sign Palantir deal today."),
     ("26", "REP", "China\u2019s Taiwan drill, in satellite images."),
     ("27", "OFF", "Cambodia\u2013Thailand agree site visit."),
     ("28", "CNF", "Philippines trade gap: record $6.95bn."),
@@ -148,9 +148,9 @@ BAND = [
     ("13 + 13", "INDONESIA MINE"),
 ]
 
-REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 15, NAVY),
+REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 14, NAVY),
            ("EUROPE", 7, INK), ("AMERICAS", 2, RED),
-           ("AFRICA", 2, NAVY), ("OCEANIA", 2, INK),
+           ("AFRICA", 2, NAVY), ("OCEANIA", 3, INK),
            ("GLOBAL", 2, RED)]
 
 UTC_STRIP = [
@@ -271,27 +271,30 @@ CONTINENTS = [
 # Fanned pins are lon/lat too — the projector maps them like everything
 # else, so a pin can never land off-canvas by a units mix-up.
 PINS = [
-    ("01", 4.35, 50.85, 8.1, 68.0),     # Brussels — pin fanned up, leader down
+    ("01", 4.35, 50.85, 18.0, 60.0),    # Brussels — fanned up, leader down
     ("02", 174.8, -41.3, None, None),  # Wellington
     ("03", 34.5, 31.5, None, None),    # Gaza
     ("04", 73.0, 33.7, None, None),    # Islamabad
-    ("05", 30.5, 50.4, 28.3, 65.0),    # Kyiv — pin fanned up
+    ("05", 30.5, 50.4, 44.0, 60.0),     # Kyiv — fanned up
     ("06", 56.5, 26.6, None, None),    # Hormuz
     ("07", -74.0, 40.7, None, None),   # New York
-    ("08", 24.1, 56.9, 17.8, 66.5),    # Riga — pin fanned up
-    ("09", 4.3, 52.1, -11.25, 68.0),   # The Hague — pin fanned up
+    ("08", 24.1, 56.9, 31.0, 60.0),     # Riga — fanned up
+    ("09", 4.3, 52.1, 5.0, 60.0),       # The Hague — fanned up, east of London
     ("10", 106.8, -6.6, None, None),   # West Java
     ("11", 127.0, 37.5, 134.6, 20.2),  # Seoul — pin nudged east, leader back
-    ("12", -0.1, 51.5, -1.6, 66.5),    # London — pin fanned up
+    ("12", -0.1, 51.5, -8.0, 60.0),     # London — fanned up
     ("13", 123.4, 41.8, 119.7, 51.5),  # Liaoning — pin nudged, leader back
 ]
 
 # (label, lon, lat, on-land?) — ink on sea, ivory on land.
+# Each label sits fully on one ground: NORTH/SOUTH AMERICA anchors moved
+# west into open Pacific so the text never crosses onto navy land;
+# EUROPE sits wholly on land, so ivory.
 MAP_LABELS = [
-    ("NORTH AMERICA", -130.0, 28.0, False),
-    ("SOUTH AMERICA", -81.6, -22.8, False),
+    ("NORTH AMERICA", -165.0, 28.0, False),
+    ("SOUTH AMERICA", -120.0, -22.8, False),
     ("AFRICA", 13.6, -17.4, True),
-    ("EUROPE", -12.6, 20.0, False),
+    ("EUROPE", -12.6, 20.0, True),
     ("ASIA", 99.0, 51.5, True),
     ("AUSTRALIA", 135.0, -45.0, False),
 ]
@@ -434,16 +437,29 @@ def card_art(kind, label):
                  '<polygon points="300,18 280,18 292,34" fill="%s"/>'
                  % (PAPER, PAPER, RED, RED))
     elif kind == "drone":
-        motif = ('<circle cx="90" cy="34" r="12" fill="%s"/>'
-                 '<circle cx="150" cy="34" r="12" fill="%s"/>'
-                 '<circle cx="90" cy="78" r="12" fill="%s"/>'
-                 '<circle cx="150" cy="78" r="12" fill="%s"/>'
-                 '<rect x="108" y="44" width="24" height="24" fill="%s"/>'
-                 '<path d="M220 56 a50 50 0 0 1 60 -34" fill="none" '
-                 'stroke="%s" stroke-width="5"/>'
-                 '<path d="M220 56 a72 72 0 0 1 88 -50" fill="none" '
-                 'stroke="%s" stroke-width="5"/>'
-                 % (PAPER, PAPER, PAPER, PAPER, RED, RED, RED))
+        # Quadcopter crossing the border: big body + rotors, radar arcs,
+        # a dashed flight path to a second small drone, sky dots.
+        motif = ('<rect x="100" y="40" width="30" height="28" fill="%s"/>'
+                 '<circle cx="82" cy="30" r="14" fill="%s"/>'
+                 '<circle cx="148" cy="30" r="14" fill="%s"/>'
+                 '<circle cx="82" cy="76" r="14" fill="%s"/>'
+                 '<circle cx="148" cy="76" r="14" fill="%s"/>'
+                 '<path d="M180 54 a56 56 0 0 1 44 -30" fill="none" '
+                 'stroke="%s" stroke-width="6"/>'
+                 '<path d="M180 54 a80 80 0 0 1 64 -44" fill="none" '
+                 'stroke="%s" stroke-width="6"/>'
+                 '<path d="M170 54 L 282 36" stroke="%s" stroke-width="4" '
+                 'stroke-dasharray="10 8" fill="none"/>'
+                 '<rect x="296" y="28" width="15" height="15" fill="%s"/>'
+                 '<circle cx="286" cy="22" r="7" fill="%s"/>'
+                 '<circle cx="321" cy="22" r="7" fill="%s"/>'
+                 '<circle cx="286" cy="49" r="7" fill="%s"/>'
+                 '<circle cx="321" cy="49" r="7" fill="%s"/>'
+                 '<circle cx="230" cy="18" r="4" fill="%s"/>'
+                 '<circle cx="60" cy="14" r="4" fill="%s"/>'
+                 '<circle cx="350" cy="70" r="4" fill="%s"/>'
+                 % (RED, PAPER, PAPER, PAPER, PAPER, RED, RED, RED,
+                    RED, PAPER, PAPER, PAPER, PAPER, PAPER, PAPER, PAPER))
     elif kind == "gavel":
         motif = ('<rect x="60" y="30" width="110" height="26" fill="%s"/>'
                  '<rect x="100" y="56" width="16" height="38" fill="%s"/>'
@@ -488,12 +504,14 @@ def card_art(kind, label):
                  'stroke-width="7"/><line x1="320" y1="30" x2="240" y2="80" '
                  'stroke="%s" stroke-width="7"/>'
                  % (PAPER, PAPER, PAPER, RED, RED))
+    # Long labels shrink so the banner keeps side margins (card #10).
+    fsize = 25 if len(label) > 18 else 29
     return ('<svg viewBox="0 0 380 128">'
             '<rect width="380" height="128" fill="%s"/>%s'
             '<rect y="94" width="380" height="34" fill="%s"/>'
             '<text x="190" y="120" fill="%s" font-family="DejaVu Sans" '
-            'font-size="29" font-weight="bold" text-anchor="middle">%s'
-            '</text></svg>' % (NAVY, motif, INK, PAPER, label))
+            'font-size="%d" font-weight="bold" text-anchor="middle">%s'
+            '</text></svg>' % (NAVY, motif, INK, PAPER, fsize, label))
 
 # ------------------------------------------------------------ HTML build
 
@@ -521,6 +539,7 @@ body{background:var(--paper)}
 .seq div{flex:1;text-align:center;font-family:"DejaVu Sans",sans-serif;
   font-weight:bold;font-size:26px;padding:3px 0;border:3px solid var(--ink)}
 .seq div.on{background:var(--red);border-color:var(--red);color:var(--paper)}
+.numshead{font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:22px;letter-spacing:2px;color:var(--red);padding:2px 0 2px}
 .nums{display:flex;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink)}
 .nums .cell{flex:1;text-align:center;padding:3px 6px 4px;
   border-left:2px solid var(--ink)}
@@ -651,9 +670,6 @@ def build_html():
             '<div><b>%s %s</b> %s</div>' % (num, badge, text)
             for num, badge, text in col) + '</div>'
         for col in also_cols)
-    map_legend = "".join(
-        '<i style="color:%s">\u25cf</i> %s %d &nbsp;'
-        % (colour, name, count) for name, count, colour in REGIONS)
     html = (
         '<!DOCTYPE html>\n'
         '<!-- 27 November 2026 — The World in One Day. Pure illustration, '
@@ -673,6 +689,7 @@ def build_html():
         '<div>TUE 24 NOV</div><div>WED 25 NOV</div><div>THU 26 NOV</div>\n'
         '<div class="on">FRI 27 NOV \u25cf TODAY</div>\n'
         '</div>\n'
+        '<div class="numshead">FRIDAY 27 NOV \u2014 THE DAY IN NUMBERS</div>\n'
         '<div class="nums">' + band + '</div>\n'
         '<div class="strip"><span>' + region_dots + '</span></div>\n'
         '<div class="utc">' + utc_items + '</div>\n'
@@ -690,7 +707,6 @@ def build_html():
         + cards_html +
         '<div class="mapsec">\n'
         '<div class="maptitle"><span>THE WORLD \u2014 WHERE IT HAPPENED</span>'
-        '<span class="leg">' + map_legend + '</span>'
         '<span>PINS 01\u201313</span></div>\n'
         '<div class="maprow">' + build_map_svg() + '</div>\n'
         '</div>\n'
@@ -700,7 +716,7 @@ def build_html():
         '</div>\n'
         '<div class="dc">\n'
         '<h2>DATE CHECK \u2014 LEFT OUT</h2>\n'
-        '<p><b>LEFT OUT:</b> ' + DC_LEFT + '</p>\n'
+        '<p>' + DC_LEFT + '</p>\n'
         '<p><b>NOT YET:</b> ' + DC_NOTYET + '</p>\n'
         '</div>\n'
         '<div class="foot"><span>CONFIRMED 14 \u00b7 OFFICIAL 4 \u00b7 '
@@ -737,7 +753,7 @@ MUST_APPEAR = [
     "$300BN GOLD",
     "6 SENT HOME",
     "FLU SPIKE",
-    "13 DEAD \u00b7 13 TRAPPED",
+    "13 DEAD, 13 TRAPPED",
     "13:00 ET",
     "00:16 UK",
     "05:07 UTC",
