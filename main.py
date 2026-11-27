@@ -149,7 +149,7 @@ BAND = [
     ("$96.61", "BRENT NEAR HIGH"),
     ("484,865", "SPECIAL VOTES"),
     ("\u20ac1.78TN", "EU BUDGET, NO DEAL"),
-    ("13 DEAD", "13 TRAPPED, MINE"),
+    ("13 DEAD", "13 TRAPPED IN MINE"),
 ]
 
 REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 14, "#2f6fb2"),
@@ -158,21 +158,21 @@ REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 14, "#2f6fb2"),
            ("GLOBAL", 2, GREEN)]
 
 UTC_STRIP = [
-    ("00:16 GMT", "EU NO-DEAL"),
+    ("00:16 UTC", "EU NO-DEAL"),
     ("01:08 UTC", "SAMRA"),
-    ("04:50 GMT", "BRENT $96.61"),
+    ("04:50 UTC", "BRENT $96.61"),
     ("05:07 UTC", "AUS SANCTIONS"),
     ("09:45 ET", "BILL 21 DUE"),
     ("13:00 ET", "WALL ST CLOSE"),
 ]
 
 DC_LEFT = (
+    "COP31 collapse, no deal \u2014 Mon 23 Nov \u00b7 Huawei verdict "
+    "\u2014 Tue 24 Nov<br>"
     "Hormuz first claim (4 tankers + LNG carrier) \u2014 Wed 25 Nov \u00b7 "
     "Ras Tanura claim first made \u2014 Wed 25 Nov \u00b7 US tariff plan "
     "\u2014 Wed 25 Nov \u00b7 Solomon treaty \u2014 Wed 25 Nov \u00b7 Tiangong boarding "
     "\u2014 Wed 25 Nov \u00b7 Cairo fire \u2014 Wed 25 Nov<br>"
-    "COP31 collapse, no deal \u2014 Mon 23 Nov \u00b7 Huawei verdict "
-    "\u2014 Tue 24 Nov<br>"
     "UK contacts 100,000 reservists \u2014 Thu 26 Nov \u00b7 World Bank $450m "
     "to Ukraine \u2014 Thu 26 Nov \u00b7 Kenya Ebola facility court halt "
     "\u2014 Thu 26 Nov \u00b7 Kuwait drone attack, 2 killed \u2014 Thu 26 Nov \u00b7 "
@@ -180,8 +180,8 @@ DC_LEFT = (
     "in Thu wave \u2014 Thu 26 Nov")
 
 DC_NOTYET = (
-    "Spain votes \u2014 Sun 29 Nov \u00b7 OPEC+ ministers meet \u2014 Sun 29 Nov \u00b7 "
-    "Chess Game 4 \u2014 Sat 28 Nov \u00b7 Mecca meeting day 2 \u2014 Sat 28 Nov<br>"
+    "Chess Game 4 \u2014 Sat 28 Nov \u00b7 Mecca meeting day 2 \u2014 Sat 28 Nov \u00b7 "
+    "Spain votes \u2014 Sun 29 Nov \u00b7 OPEC+ ministers meet \u2014 Sun 29 Nov<br>"
     "Duterte trial opens \u2014 Mon 30 Nov \u00b7 Hasina returns \u2014 Wed 16 Dec \u00b7 "
     "Huawei sentencing \u2014 Tue 14 Sept 2027")
 
@@ -522,7 +522,7 @@ def card_art(kind, label):
 
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--paper:#f6f1e5;--ink:#1c1712;--red:#b3231b;--navy:#16324f}
+:root{--paper:#f6f1e5;--ink:#1c1712;--red:#b3231b;--navy:#16324f;--slate:#5f7488}
 body{background:var(--paper)}
 .page{width:2048px;height:2048px;background:var(--paper);color:var(--ink);
   font-family:"Noto Serif",serif;padding:6px 36px 6px;overflow:hidden}
@@ -576,7 +576,7 @@ body{background:var(--paper)}
 .chip.cnf{background:var(--navy)}
 .chip.off{background:var(--paper);color:var(--navy);border:3px solid var(--navy);
   padding:1px 8px}
-.chip.rep{background:var(--ink)}
+.chip.rep{background:var(--slate)}
 .chip.clm{background:var(--red)}
 .heroes{display:flex;gap:20px}
 .hero{flex:1;border:3px solid var(--ink)}
@@ -750,7 +750,7 @@ MUST_APPEAR = [
     "484,865",
     "$96.61",
     "\u20ac1.78TN",
-    "13 TRAPPED, MINE",
+    "13 TRAPPED IN MINE",
     "MECCA PACT",
     "NATO SCRAMBLED",
     "85 MURDERS",
@@ -759,7 +759,7 @@ MUST_APPEAR = [
     "FLU SPIKE",
     "13 DEAD, 13 TRAPPED",
     "13:00 ET",
-    "00:16 GMT",
+    "00:16 UTC",
     "05:07 UTC",
     "09:45 ET",
     "UK contacts 100,000 reservists",
