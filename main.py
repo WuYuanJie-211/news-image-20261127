@@ -278,7 +278,7 @@ CONTINENTS = [
 PINS = [
     ("01", 4.35, 50.85, 18.0, 60.0),    # Brussels — fanned up, leader down
     ("02", 174.8, -41.3, None, None),  # Wellington
-    ("03", 34.5, 31.5, 28.0, 24.0),    # Gaza — fanned SW into the Med, leader back
+    ("03", 34.5, 31.5, 24.0, 22.0),    # Gaza — fanned SW clear of the fan row, leader back
     ("04", 73.0, 33.7, None, None),    # Islamabad
     ("05", 30.5, 50.4, 44.0, 60.0),     # Kyiv — fanned up
     ("06", 56.5, 26.6, None, None),    # Hormuz
@@ -341,11 +341,16 @@ def build_map_svg():
                          'stroke-width="2.5"/>' % (px, py, dx, dy, RED))
             parts.append('<circle cx="%s" cy="%s" r="4" fill="%s"/>'
                          % (dx, dy, RED))
-        parts.append('<circle class="pin-num" cx="%s" cy="%s" r="21" fill="%s" '
-                     'stroke="%s" stroke-width="3"/>' % (px, py, RED, PAPER))
+        # Pin 03 is the one VLM readers kept missing: it sat on navy land
+        # under the fan row, red-on-navy with no separation. Give it alone
+        # a bigger disc, a thicker white ring and bigger digits so it
+        # resolves at 1024; the other twelve pins stay at the standard size.
+        pr, pfs, psw, pdy = (26, 31, 5, 10) if num == "03" else (21, 27, 3, 9)
+        parts.append('<circle class="pin-num" cx="%s" cy="%s" r="%d" fill="%s" '
+                     'stroke="%s" stroke-width="%d"/>' % (px, py, pr, RED, PAPER, psw))
         parts.append('<text x="%s" y="%s" fill="%s" font-family="DejaVu Sans" '
-                     'font-size="27" font-weight="bold" text-anchor="middle">'
-                     '%s</text>' % (px, py + 9, PAPER, num))
+                     'font-size="%d" font-weight="bold" text-anchor="middle">'
+                     '%s</text>' % (px, py + pdy, PAPER, pfs, num))
     parts.append('</svg>')
     return "".join(parts)
 
