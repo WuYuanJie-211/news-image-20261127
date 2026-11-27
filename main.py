@@ -48,6 +48,10 @@ PAPER = "#f6f1e5"
 INK = "#1c1712"
 RED = "#b3231b"
 NAVY = "#16324f"
+TEAL = "#0f5b4d"
+OCHRE = "#a67c00"
+PLUM = "#6b2d5b"
+GREEN = "#2d5a27"
 
 # ---------------------------------------------------------------- stories
 # Badge codes: CNF confirmed, OFF official, REP reported, CLM claim.
@@ -87,7 +91,7 @@ CARDS = [
          source="REUTERS", art="barrel"),
     dict(num="07", region="AMERICAS", badge="CNF", label="13:00 ET",
          headline="WALL ST REOPENS",
-         dek="US markets reopen, close early at 13:00 ET; Nikkei +0.7%.",
+         dek="US markets reopen, close early at 13:00 ET; in Asia, Nikkei +0.7%.",
          source="REUTERS", art="chart"),
     dict(num="08", region="EUROPE", badge="CNF", label="NATO SCRAMBLED",
          headline="LATVIA DRONE INCURSION",
@@ -145,13 +149,13 @@ BAND = [
     ("$96.61", "BRENT NEAR HIGH"),
     ("484,865", "SPECIAL VOTES"),
     ("\u20ac1.78TN", "EU BUDGET, NO DEAL"),
-    ("13 + 13", "INDONESIA MINE"),
+    ("13 DEAD", "13 TRAPPED, MINE"),
 ]
 
 REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 14, NAVY),
-           ("EUROPE", 7, INK), ("AMERICAS", 2, RED),
-           ("AFRICA", 2, NAVY), ("OCEANIA", 3, INK),
-           ("GLOBAL", 2, RED)]
+           ("EUROPE", 7, INK), ("AMERICAS", 2, TEAL),
+           ("AFRICA", 2, OCHRE), ("OCEANIA", 3, PLUM),
+           ("GLOBAL", 2, GREEN)]
 
 UTC_STRIP = [
     ("00:16 UK", "EU NO-DEAL"),
@@ -165,13 +169,13 @@ UTC_STRIP = [
 DC_LEFT = (
     "Hormuz first claim (4 tankers + LNG carrier) \u2014 Wed 25 Nov \u00b7 "
     "Ras Tanura claim first made \u2014 Wed 25 Nov \u00b7 US tariff plan "
-    "\u2014 Wed 25 Nov \u00b7 Solomon treaty \u00b7 Tiangong boarding \u00b7 "
+    "\u2014 Wed 25 Nov \u00b7 Solomon treaty \u2014 25 Nov \u00b7 Tiangong boarding \u2014 25 Nov \u00b7 "
     "Cairo fire \u2014 25 Nov \u00b7 COP31 collapse, no deal \u2014 23 Nov "
     "\u00b7 Huawei verdict \u2014 Tue 24 Nov \u00b7 UK contacts 100,000 "
     "reservists \u2014 Thu 26 Nov \u00b7 World Bank $450m to Ukraine "
-    "\u2014 Thu 26 Nov \u00b7 Kenya Ebola-facility court halt \u2014 Thu "
+    "\u2014 Thu 26 Nov \u00b7 Kenya Ebola facility court halt \u2014 Thu "
     "26 Nov \u00b7 Kuwait drone attack, 2 killed \u2014 Thu 26 Nov \u00b7 "
-    "Trump\u2013Xi\u2013Putin summit \u2014 Thu 26 Nov \u00b7 Gaza: 10 killed "
+    "Trump\u2013Xi\u2013Putin trilateral summit \u2014 Thu 26 Nov \u00b7 Gaza: 10 killed "
     "Thu \u2014 Thu 26 Nov")
 
 DC_NOTYET = (
@@ -296,7 +300,7 @@ MAP_LABELS = [
     ("AFRICA", 13.6, -17.4, True),
     ("EUROPE", -12.6, 20.0, True),
     ("ASIA", 99.0, 51.5, True),
-    ("AUSTRALIA", 135.0, -45.0, False),
+    ("AUSTRALIA", 110.0, -54.0, False),
 ]
 
 
@@ -551,9 +555,10 @@ body{background:var(--paper)}
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:23px;
   padding:2px 0 2px}
 .strip .dot{font-size:22px}
-.utc{display:flex;justify-content:space-between;
+.utc{display:flex;justify-content:flex-start;gap:36px;
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:20px;
-  padding:2px 0 3px;border-bottom:2px solid var(--ink)}
+  padding:2px 0 3px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.utc .utclab{color:var(--red);letter-spacing:2px}
 .utc b{color:var(--red)}
 .legend{border:4px solid var(--ink);padding:3px 16px 5px;margin:2px 0}
 .legend h2{display:flex;justify-content:space-between;align-items:baseline;
@@ -582,7 +587,7 @@ body{background:var(--paper)}
 .hero .art svg{width:100%;height:100%;display:block}
 .hero .banner{background:var(--red);color:var(--paper);text-align:center;
   font-family:"Noto Serif",serif;font-weight:900;font-size:28px;
-  letter-spacing:2px;padding:2px 4px}
+  letter-spacing:2px;padding:2px 4px;margin-top:10px}
 .hero h3{font-size:35px;line-height:1.12;font-weight:900;padding:4px 12px 2px;
   height:80px;overflow:hidden}
 .hero p{font-size:22px;line-height:1.25;padding:0 12px 6px;height:56px;
@@ -593,6 +598,7 @@ body{background:var(--paper)}
 .card .art svg{width:100%;height:100%;display:block}
 .card .art .badge{position:absolute;top:6px;right:6px}
 .card .art .src{position:absolute;left:8px;top:5px;color:var(--paper);
+  background:var(--navy);padding:2px 8px;
   font-family:"DejaVu Sans",sans-serif;font-size:20px;letter-spacing:1px}
 .card .art .src .num{font-size:26px}
 .card h4{font-size:29px;line-height:1.12;font-weight:900;padding:4px 10px 2px;
@@ -673,7 +679,8 @@ def build_html():
     html = (
         '<!DOCTYPE html>\n'
         '<!-- 27 November 2026 — The World in One Day. Pure illustration, '
-        'zero photos. Four colours: ivory paper, ink, red, navy. '
+        'zero photos. Four main colours: ivory paper, ink, red, navy; '
+        'region dots use seven distinct hues. '
         'Source canvas 2048x2048, rendered at 1024x1024. -->\n'
         '<html lang="en"><head><meta charset="utf-8">\n'
         '<title>27 November 2026 \u2014 The World in One Day</title>\n'
@@ -685,14 +692,10 @@ def build_html():
         '<div class="weekday serif">FRIDAY</div>\n'
         '<div class="date serif">27 NOVEMBER 2026</div>\n'
         '<div class="rule thin"></div>\n'
-        '<div class="seq">\n'
-        '<div>TUE 24 NOV</div><div>WED 25 NOV</div><div>THU 26 NOV</div>\n'
-        '<div class="on">FRI 27 NOV \u25cf TODAY</div>\n'
-        '</div>\n'
         '<div class="numshead">FRIDAY 27 NOV \u2014 THE DAY IN NUMBERS</div>\n'
         '<div class="nums">' + band + '</div>\n'
         '<div class="strip"><span>' + region_dots + '</span></div>\n'
-        '<div class="utc">' + utc_items + '</div>\n'
+        '<div class="utc"><span class="utclab">TIMELINE —</span>' + utc_items + '</div>\n'
         '<div class="legend">\n'
         '<h2><span>HOW SURE ARE WE? <span>\u2014 EVERY STORY CARRIES A BADGE'
         '</span></span><span class="tally"><b>CNF 14 \u00b7 OFF 4 \u00b7 REP 15'
@@ -746,7 +749,7 @@ MUST_APPEAR = [
     "484,865",
     "$96.61",
     "\u20ac1.78TN",
-    "13 + 13",
+    "13 TRAPPED, MINE",
     "MECCA PACT",
     "NATO SCRAMBLED",
     "85 MURDERS",
