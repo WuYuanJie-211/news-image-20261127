@@ -278,14 +278,14 @@ CONTINENTS = [
 PINS = [
     ("01", 4.35, 50.85, 18.0, 60.0),    # Brussels — fanned up, leader down
     ("02", 174.8, -41.3, None, None),  # Wellington
-    ("03", 34.5, 31.5, 24.0, 22.0),    # Gaza — fanned SW clear of the fan row, leader back
+    ("03", 34.5, 31.5, 25.0, 34.0),    # Gaza — fanned W into the open eastern Med (point-in-polygon: open water), leader back
     ("04", 73.0, 33.7, None, None),    # Islamabad
     ("05", 30.5, 50.4, 44.0, 60.0),     # Kyiv — fanned up
     ("06", 56.5, 26.6, None, None),    # Hormuz
     ("07", -74.0, 40.7, None, None),   # New York
     ("08", 24.1, 56.9, 31.0, 60.0),     # Riga — fanned up
     ("09", 4.3, 52.1, 5.0, 60.0),       # The Hague — fanned up, east of London
-    ("10", 106.8, -6.6, None, None),   # West Java
+    ("10", 106.8, -6.2, None, None),   # West Java — nudged N onto the island (was -6.6, just offshore in the sea)
     ("11", 127.0, 37.5, 134.6, 20.2),  # Seoul — pin nudged east, leader back
     ("12", -0.1, 51.5, -8.0, 60.0),     # London — fanned up
     ("13", 123.4, 41.8, 119.7, 51.5),  # Liaoning — pin nudged, leader back
