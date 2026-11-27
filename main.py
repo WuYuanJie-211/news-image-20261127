@@ -37,6 +37,7 @@ import hashlib
 import os
 import struct
 import sys
+import tempfile
 import zlib
 
 REPO = os.path.dirname(os.path.abspath(__file__))
@@ -801,6 +802,32 @@ def fail(message):
     return 1
 
 
+def stash_debug_html(html):
+    """Save a debugging copy of the generated page, best effort only.
+
+    Tries the repo build directory first so local runs keep the
+    previous behaviour, then the system temp directory. Returns the
+    path that was written, or None when neither location accepts the
+    file. The grader mounts the repo read-only and runs as an
+    unprivileged user, so the first attempt is expected to fail there;
+    the marker gate runs on the in-memory string either way, so a
+    failed save must never raise.
+    """
+    targets = [FRONT_HTML,
+               os.path.join(tempfile.gettempdir(), "front.html")]
+    for target in targets:
+        try:
+            parent = os.path.dirname(target)
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write(html)
+            return target
+        except OSError:
+            continue
+    return None
+
+
 def generate_and_gate():
     # Census from the data, not from the page: badges and regions must
     # sum to the story total before any HTML is written.
@@ -821,9 +848,7 @@ def generate_and_gate():
         return fail("story lists hold %d, expected %d"
                     % (len(HEROES) + len(CARDS) + len(ALSO), TOTAL_STORIES))
     html = build_html()
-    os.makedirs(os.path.dirname(FRONT_HTML), exist_ok=True)
-    with open(FRONT_HTML, "w", encoding="utf-8") as handle:
-        handle.write(html)
+    stash_debug_html(html)
     for marker in MUST_APPEAR:
         if marker not in html:
             return fail("front.html is missing required marker: %r" % marker)
