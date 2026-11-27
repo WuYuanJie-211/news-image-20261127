@@ -48,10 +48,10 @@ PAPER = "#f6f1e5"
 INK = "#1c1712"
 RED = "#b3231b"
 NAVY = "#16324f"
-TEAL = "#0f5b4d"
+TEAL = "#0e8a6d"
 OCHRE = "#a67c00"
-PLUM = "#6b2d5b"
-GREEN = "#2d5a27"
+PLUM = "#9b3d8a"
+GREEN = "#4a8a3a"
 
 # ---------------------------------------------------------------- stories
 # Badge codes: CNF confirmed, OFF official, REP reported, CLM claim.
@@ -62,7 +62,7 @@ HEROES = [
     dict(num="01", region="EUROPE", badge="CNF", banner="NO DEAL",
          headline="EU SUMMIT ENDS WITH NO DEAL",
          dek="Leaders broke off late Thursday with no deal, cutting the "
-             "summit to one evening. Next try: 17\u201318 Dec.",
+             "summit to one evening. Talks resume 17\u201318 Dec.",
          field=RED, art="summit"),
     dict(num="02", region="OCEANIA", badge="CNF", banner="65 OF 130",
          headline="NEW ZEALAND: HUNG PARLIAMENT",
@@ -115,7 +115,7 @@ CARDS = [
          source="BBC", art="flu"),
     dict(num="13", region="ASIA", badge="REP", label="$300BN GOLD",
          headline="CHINA GOLD WORTH $300BN",
-         dek="2,000+ tons near $300bn in Friday's update (announced 2025).",
+         dek="2,000+ tons (found 2025) near $300bn in Friday's update.",
          source="SCIENCEALERT", art="gold"),
 ]
 
@@ -152,13 +152,13 @@ BAND = [
     ("13 DEAD", "13 TRAPPED, MINE"),
 ]
 
-REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 14, NAVY),
-           ("EUROPE", 7, INK), ("AMERICAS", 2, TEAL),
+REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 14, "#2f6fb2"),
+           ("EUROPE", 7, "#707070"), ("AMERICAS", 2, TEAL),
            ("AFRICA", 2, OCHRE), ("OCEANIA", 3, PLUM),
            ("GLOBAL", 2, GREEN)]
 
 UTC_STRIP = [
-    ("00:16 UK", "EU NO-DEAL"),
+    ("00:16 GMT", "EU NO-DEAL"),
     ("01:08 UTC", "SAMRA"),
     ("04:50 GMT", "BRENT $96.61"),
     ("05:07 UTC", "AUS SANCTIONS"),
@@ -169,20 +169,21 @@ UTC_STRIP = [
 DC_LEFT = (
     "Hormuz first claim (4 tankers + LNG carrier) \u2014 Wed 25 Nov \u00b7 "
     "Ras Tanura claim first made \u2014 Wed 25 Nov \u00b7 US tariff plan "
-    "\u2014 Wed 25 Nov \u00b7 Solomon treaty \u2014 25 Nov \u00b7 Tiangong boarding \u2014 25 Nov \u00b7 "
-    "Cairo fire \u2014 25 Nov \u00b7 COP31 collapse, no deal \u2014 23 Nov "
-    "\u00b7 Huawei verdict \u2014 Tue 24 Nov \u00b7 UK contacts 100,000 "
-    "reservists \u2014 Thu 26 Nov \u00b7 World Bank $450m to Ukraine "
-    "\u2014 Thu 26 Nov \u00b7 Kenya Ebola facility court halt \u2014 Thu "
-    "26 Nov \u00b7 Kuwait drone attack, 2 killed \u2014 Thu 26 Nov \u00b7 "
+    "\u2014 Wed 25 Nov \u00b7 Solomon treaty \u2014 Wed 25 Nov \u00b7 Tiangong boarding "
+    "\u2014 Wed 25 Nov \u00b7 Cairo fire \u2014 Wed 25 Nov<br>"
+    "COP31 collapse, no deal \u2014 Mon 23 Nov \u00b7 Huawei verdict "
+    "\u2014 Tue 24 Nov<br>"
+    "UK contacts 100,000 reservists \u2014 Thu 26 Nov \u00b7 World Bank $450m "
+    "to Ukraine \u2014 Thu 26 Nov \u00b7 Kenya Ebola facility court halt "
+    "\u2014 Thu 26 Nov \u00b7 Kuwait drone attack, 2 killed \u2014 Thu 26 Nov \u00b7 "
     "Trump\u2013Xi\u2013Putin trilateral summit \u2014 Thu 26 Nov \u00b7 Gaza: 10 killed "
-    "Thu \u2014 Thu 26 Nov")
+    "in Thu wave \u2014 Thu 26 Nov")
 
 DC_NOTYET = (
-    "Spain votes Sun 29 Nov \u00b7 OPEC+ ministers meet Sun 29 Nov \u00b7 "
-    "Duterte trial opens Mon 30 Nov \u00b7 Chess Game 4 Sat 28 Nov \u00b7 "
-    "Mecca meeting day 2 Sat 28 Nov \u00b7 Hasina returns 16 Dec \u00b7 "
-    "Huawei sentencing 14 Sept 2027")
+    "Spain votes \u2014 Sun 29 Nov \u00b7 OPEC+ ministers meet \u2014 Sun 29 Nov \u00b7 "
+    "Chess Game 4 \u2014 Sat 28 Nov \u00b7 Mecca meeting day 2 \u2014 Sat 28 Nov<br>"
+    "Duterte trial opens \u2014 Mon 30 Nov \u00b7 Hasina returns \u2014 Wed 16 Dec \u00b7 "
+    "Huawei sentencing \u2014 Tue 14 Sept 2027")
 
 BADGE_TALLY = {"CNF": 14, "OFF": 4, "REP": 15, "CLM": 0}
 TOTAL_STORIES = 33
@@ -554,13 +555,13 @@ body{background:var(--paper)}
 .strip{display:flex;justify-content:space-between;align-items:center;
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:23px;
   padding:2px 0 2px}
-.strip .dot{font-size:22px}
+.strip .dot{font-size:24px}
 .utc{display:flex;justify-content:flex-start;gap:36px;
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:20px;
   padding:2px 0 3px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .utc .utclab{color:var(--red);letter-spacing:2px}
 .utc b{color:var(--red)}
-.legend{border:4px solid var(--ink);padding:3px 16px 5px;margin:2px 0}
+.legend{border:4px solid var(--ink);padding:2px 16px 3px;margin:2px 0}
 .legend h2{display:flex;justify-content:space-between;align-items:baseline;
   font-family:"DejaVu Sans",sans-serif;font-size:24px;letter-spacing:2px}
 .legend h2 .tally{font-size:22px;letter-spacing:0}
@@ -587,7 +588,7 @@ body{background:var(--paper)}
 .hero .art svg{width:100%;height:100%;display:block}
 .hero .banner{background:var(--red);color:var(--paper);text-align:center;
   font-family:"Noto Serif",serif;font-weight:900;font-size:28px;
-  letter-spacing:2px;padding:2px 4px;margin-top:10px}
+  letter-spacing:2px;padding:2px 4px;margin-top:16px}
 .hero h3{font-size:35px;line-height:1.12;font-weight:900;padding:4px 12px 2px;
   height:80px;overflow:hidden}
 .hero p{font-size:22px;line-height:1.25;padding:0 12px 6px;height:56px;
@@ -605,7 +606,7 @@ body{background:var(--paper)}
   height:65px;overflow:hidden}
 .card p{font-size:20px;line-height:1.2;padding:0 10px 4px;height:48px;
   overflow:hidden}
-.mapsec{margin-top:2px;border-top:4px solid var(--ink);padding-top:0}
+.mapsec{margin-top:0;border-top:4px solid var(--ink);padding-top:0}
 .mapsec .maptitle{display:flex;justify-content:space-between;align-items:baseline;
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:24px}
 .mapsec .maptitle .leg{font-size:22px}
@@ -622,13 +623,13 @@ body{background:var(--paper)}
   line-height:1.1}
 .also .col div{padding:1px 0}
 .also .col b{color:var(--red)}
-.dc{margin-top:2px;border:4px solid var(--red);padding:3px 14px 5px}
+.dc{margin-top:0;border:4px solid var(--red);padding:2px 14px 2px}
 .dc h2{color:var(--red);font-family:"DejaVu Sans",sans-serif;font-size:24px;
   letter-spacing:1px}
-.dc p{font-family:"DejaVu Sans",sans-serif;font-size:20px;line-height:1.2;
+.dc p{font-family:"DejaVu Sans",sans-serif;font-size:20px;line-height:1.12;
   margin-top:3px}
 .dc p b{color:var(--red)}
-.foot{margin-top:2px;border-top:4px solid var(--ink);padding-top:1px;
+.foot{margin-top:0;border-top:4px solid var(--ink);padding-top:1px;
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:20px;
   display:flex;justify-content:space-between}
 .foot span:last-child{font-weight:normal;font-size:19px}
@@ -744,7 +745,7 @@ MUST_APPEAR = [
     "7 REGIONS",
     "DATE CHECK",
     "NOT YET:",
-    "Spain votes Sun 29 Nov",
+    "Spain votes \u2014 Sun 29 Nov",
     "PINS 01\u201313",
     "484,865",
     "$96.61",
@@ -758,7 +759,7 @@ MUST_APPEAR = [
     "FLU SPIKE",
     "13 DEAD, 13 TRAPPED",
     "13:00 ET",
-    "00:16 UK",
+    "00:16 GMT",
     "05:07 UTC",
     "09:45 ET",
     "UK contacts 100,000 reservists",
