@@ -99,7 +99,7 @@ CARDS = [
          source="REUTERS", art="drone"),
     dict(num="09", region="ASIA", badge="CNF", label="85 MURDERS",
          headline="DUTERTE TRIAL OPENS MONDAY",
-         dek="Duterte, 81, on trial at the ICC on Monday over 85 murders.",
+         dek="Duterte, aged 81, on trial at the ICC on Monday over 85 murders.",
          source="REUTERS", art="gavel"),
     dict(num="10", region="ASIA", badge="CNF", label="13 DEAD, 13 TRAPPED",
          headline="MINE: 13 DEAD IDENTIFIED",
@@ -145,7 +145,7 @@ ALSO = [
 
 BAND = [
     ("65 OF 130", "NZ HUNG PARLIAMENT"),
-    ("10", "GAZA FRIDAY WAVE"),
+    ("10 KILLED", "GAZA FRIDAY WAVE"),
     ("$96.61", "BRENT NEAR HIGH"),
     ("484,865", "SPECIAL VOTES"),
     ("\u20ac1.78TN", "EU BUDGET, NO DEAL"),
@@ -159,7 +159,7 @@ REGIONS = [("MIDDLE EAST", 3, RED), ("ASIA", 14, "#2f6fb2"),
 
 UTC_STRIP = [
     ("00:16 UTC", "EU NO-DEAL"),
-    ("01:08 UTC", "SAMRA"),
+    ("01:08 UTC", "SAMRA RAZED"),
     ("04:50 UTC", "BRENT $96.61"),
     ("05:07 UTC", "AUS SANCTIONS"),
     ("09:45 ET", "BILL 21 DUE"),
@@ -278,7 +278,7 @@ CONTINENTS = [
 PINS = [
     ("01", 4.35, 50.85, 18.0, 60.0),    # Brussels — fanned up, leader down
     ("02", 174.8, -41.3, None, None),  # Wellington
-    ("03", 34.5, 31.5, None, None),    # Gaza
+    ("03", 34.5, 31.5, 28.0, 24.0),    # Gaza — fanned SW into the Med, leader back
     ("04", 73.0, 33.7, None, None),    # Islamabad
     ("05", 30.5, 50.4, 44.0, 60.0),     # Kyiv — fanned up
     ("06", 56.5, 26.6, None, None),    # Hormuz
@@ -556,7 +556,7 @@ body{background:var(--paper)}
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:23px;
   padding:2px 0 2px}
 .strip .dot{font-size:24px}
-.utc{display:flex;justify-content:flex-start;gap:36px;
+.utc{display:flex;justify-content:flex-start;gap:24px;
   font-family:"DejaVu Sans",sans-serif;font-weight:bold;font-size:20px;
   padding:2px 0 3px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .utc .utclab{color:var(--red);letter-spacing:2px}
